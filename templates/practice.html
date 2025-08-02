@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .sign-card {
+      display: inline-block;
+      margin: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .sign-card img {
+      width: 150px;
+      border: 2px solid transparent;
+    }
+    .sign-card:hover img {
+      border-color: #009688;
+    }
+    #details {
+      margin-top: 30px;
+      padding: 15px;
+      background: #f0f0f0;
+      border-left: 5px solid #009688;
+      font-size: 18px;
+    }
+    #details img {
+      margin-top: 10px;
+      width: 200px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Practice Signs (A - E)</h1>
+
+  <div class="sign-card" onclick="showDetails('A')">
+    <h3>A</h3>
+    <img src="{{ url_for('static', filename='signs/A.jpg') }}" alt="Sign A">
+  </div>
+  <div class="sign-card" onclick="showDetails('B')">
+    <h3>B</h3>
+    <img src="{{ url_for('static', filename='signs/B.jpg') }}" alt="Sign B">
+  </div>
+  <div class="sign-card" onclick="showDetails('C')">
+    <h3>C</h3>
+    <img src="{{ url_for('static', filename='signs/C.jpg') }}" alt="Sign C">
+  </div>
+  <div class="sign-card" onclick="showDetails('D')">
+    <h3>D</h3>
+    <img src="{{ url_for('static', filename='signs/D.jpg') }}" alt="Sign D">
+  </div>
+  <div class="sign-card" onclick="showDetails('E')">
+    <h3>E</h3>
+    <img src="{{ url_for('static', filename='signs/E.jpg') }}" alt="Sign E">
+  </div>
+
+  <div id="details">
+    <strong>Click on a letter to see the sign and explanation.</strong>
+    <div id="explanationText"></div>
+    <img id="explanationImage" src="" alt="" style="display: none;">
+  </div>
+
+  <script>
+    function showDetails(letter) {
+      const explanations = {
+        A: "✊ Make a closed fist with thumb beside the fingers. Palm faces out.",
+        B: "🖐 Extend fingers straight up, thumb across the palm.",
+        C: "👌 Curve all fingers to form the shape of the letter 'C'.",
+        D: "☝ Point the index finger up while touching the tip of the thumb to the tips of other fingers.",
+        E: "✋ Curl fingers downward so they rest on your palm with thumb in front."
+      };
+
+      const explanationText = document.getElementById("explanationText");
+      const explanationImage = document.getElementById("explanationImage");
+
+      explanationText.innerText = `How to sign letter ${letter}: ${explanations[letter]}`;
+      explanationImage.src = `/static/signs/${letter}.jpg`;
+      explanationImage.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
